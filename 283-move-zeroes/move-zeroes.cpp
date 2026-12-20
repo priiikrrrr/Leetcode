@@ -1,18 +1,18 @@
 class Solution {
 public:
-    // brute force
-    void moveZeroes(vector<int>& arr) {
-        int n = arr.size();
-        int i = 0; // iterate on zeros
-        int j = 0; // iterate on non zeros
-
-        while (i < n && j < n) { //out of bound condition
-            if (arr[i] == 0 && arr[j] != 0){
-                if(j >i) swap(arr[i],arr[j]);
-                else j++;
+    void moveZeroes(vector<int>& nums) {
+        int i = 0;
+        int j = 0;
+        while(j < nums.size()){
+            if(nums[j] != 0){
+                swap(nums[i], nums[j]);
+                i++;
+                j++;
             }
-            else if (arr[i] != 0) i++;
-            else if (arr[j] == 0) j++;
+            else{
+                //nums[j] == 0
+                j++;
+            }
         }
     }
 };
