@@ -1,17 +1,20 @@
 class Solution {
 public:
     int searchInsert(vector<int>& nums, int target) {
-        int lo = 0 ; 
-        int hi = nums.size() - 1;
+        int n = nums.size() - 1; 
+        int lo = 0;
+        int hi = n; 
+        int ans = nums.size();
         while(lo <= hi){
             int mid = lo + (hi - lo)/2;
-            if(target > nums[mid])lo = mid + 1;
-            else if(target == nums[mid])return mid;
+            if(nums[mid] >= target){
+                ans = mid;
+                hi = mid - 1;
+            }
             else{
-                //if target <  nums[mid];
-                hi = mid - 1; 
-            }   
+                lo = mid + 1;
+            }
         }
-        return lo;
+        return ans;
     }
 };
